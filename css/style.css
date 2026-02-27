@@ -1,0 +1,844 @@
+/* Food Time — Minimal modern styling */
+:root{
+  --bg: #0b0f14;
+  --card: #111826;
+  --muted: #93a4b8;
+  --text: #e6edf3;
+  --accent: #ffb703;
+  --accent2: #fb8500;
+  --border: rgba(255,255,255,.10);
+
+  --radius: 18px;
+  --shadow: 0 18px 50px rgba(0,0,0,.35);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 600px at 20% -10%, rgba(255,183,3,.20), transparent 55%),
+              radial-gradient(900px 500px at 90% 0%, rgba(251,133,0,.18), transparent 50%),
+              var(--bg);
+  color:var(--text);
+}
+
+/* ✅ Menu page: remove the orange gradient background */
+body.page-menu{
+  background: var(--bg);
+}
+
+a{ color:inherit; text-decoration:none; }
+.container{ width:min(1120px, 92%); margin-inline:auto; }
+
+.muted{ color:var(--muted); }
+.accent{ color:var(--accent); }
+
+/* Header */
+.site-header{
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  backdrop-filter: blur(10px);
+  background: rgba(11,15,20,.68);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 14px 0;
+  gap: 16px;
+}
+.brand{
+  display:flex; align-items:center; gap:10px;
+  font-weight: 800;
+  letter-spacing: .3px;
+}
+.brand-mark{ font-size: 20px; }
+.brand-name{ font-size: 18px; }
+
+.nav{
+  display:flex;
+  gap: 10px;
+  align-items:center;
+}
+.nav-link{
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: var(--muted);
+  border: 1px solid transparent;
+}
+.nav-link:hover{
+  color: var(--text);
+  border-color: var(--border);
+  background: rgba(255,255,255,.04);
+}
+.nav-link.active{
+  color: var(--text);
+  border-color: rgba(255,183,3,.35);
+  background: rgba(255,183,3,.08);
+}
+
+/* Mobile nav */
+.nav-toggle{
+  display:none;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  cursor:pointer;
+}
+.nav-toggle span{
+  display:block;
+  width: 20px;
+  height: 2px;
+  background: var(--text);
+  margin: 4px 0;
+  border-radius: 99px;
+}
+
+/* Hero */
+.hero{
+  padding: 56px 0 26px;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 22px;
+  align-items: stretch;
+}
+.badge{
+  display:inline-block;
+  padding: 8px 12px;
+  border: 1px solid rgba(255,183,3,.35);
+  background: rgba(255,183,3,.10);
+  border-radius: 999px;
+  color: var(--text);
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+.hero h1{
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.08;
+  margin: 0 0 12px;
+}
+.lead{
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 60ch;
+  margin: 0 0 20px;
+}
+.hero-actions{
+  display:flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+/* Buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.04);
+  color: var(--text);
+  font-weight: 650;
+  cursor:pointer;
+}
+.btn:hover{ transform: translateY(-1px); }
+.btn-primary{
+  border-color: rgba(255,183,3,.35);
+  background: linear-gradient(135deg, rgba(255,183,3,.22), rgba(251,133,0,.12));
+}
+.btn-ghost{
+  background: transparent;
+}
+.link{ color: var(--accent); }
+.link:hover{ text-decoration: underline; }
+
+/* Cards & sections */
+.section{ padding: 34px 0; }
+.section.alt{
+  background: rgba(255,255,255,.03);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.section-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.section-head h2{ margin:0; }
+.grid-3{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.feature{
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.feature h3{ margin: 0 0 8px; }
+
+.card{
+  border: 1px solid var(--border);
+  background: rgba(17,24,38,.78);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.card-title{ margin:0 0 6px; }
+.card-list{
+  margin-top: 12px;
+  display:grid;
+  gap: 10px;
+}
+.card-item{
+  display:flex;
+  justify-content:space-between;
+  gap: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  border-radius: 14px;
+  padding: 12px;
+}
+.card-item strong{ display:block; margin-bottom: 2px; }
+.price{ color: var(--accent); font-weight: 750; }
+.card-footer{ margin-top: 12px; }
+
+/* Stats */
+.stats{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.stat{
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  border-radius: 16px;
+  padding: 12px;
+}
+.stat-value{
+  font-size: 22px;
+  font-weight: 900;
+  margin: 0;
+}
+.stat-label{
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Page head / toolbar */
+.page-head{ margin-bottom: 18px; }
+.page-head h1{ margin: 0 0 6px; }
+.toolbar{
+  display:flex;
+  gap: 12px;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.chips{ display:flex; gap: 8px; flex-wrap: wrap; }
+.chip{
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  color: var(--muted);
+  cursor:pointer;
+  font-weight: 650;
+}
+.chip.active{
+  color: var(--text);
+  border-color: rgba(255,183,3,.35);
+  background: rgba(255,183,3,.10);
+}
+.search input{
+  width: min(360px, 78vw);
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  color: var(--text);
+  outline: none;
+}
+.search input::placeholder{ color: rgba(147,164,184,.75); }
+
+.menu-section{ margin-top: 22px; }
+.section-title{ margin: 0 0 10px; }
+
+/* Menu cards grid */
+.cards-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+/* ✅ FIXED item cards (solid + no bleed) */
+.item-card{
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(17,24,38,.92);
+  border-radius: var(--radius);
+  padding: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.item-top{
+  display:flex; justify-content:space-between; gap: 10px; align-items:flex-start;
+}
+.tag{
+  display:inline-block;
+  font-size: 12px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.02);
+}
+.item-card h3{ margin: 10px 0 6px; }
+.item-card p{ margin: 0 0 12px; color: var(--muted); }
+.item-actions{
+  display:flex; justify-content:space-between; align-items:center; gap: 10px;
+}
+.small-btn{
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,183,3,.30);
+  background: rgba(255,183,3,.08);
+  cursor:pointer;
+  font-weight: 700;
+}
+
+/* ✅ FINAL menu image style (single version, no duplicates) */
+.menu-img{
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  margin: -16px -16px 12px -16px; /* makes image touch card edges */
+}
+
+/* Contact */
+.contact-grid{
+  display:grid;
+  grid-template-columns: 1fr .85fr;
+  gap: 14px;
+  align-items:start;
+}
+.form{
+  display:grid;
+  gap: 12px;
+  margin-top: 10px;
+}
+label{ display:grid; gap: 8px; color: var(--muted); font-weight: 650; }
+input, select, textarea{
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  color: var(--text);
+  outline:none;
+}
+textarea{ resize: vertical; }
+.form-note{ margin: 10px 0 0; }
+
+.contact-cards{ display:grid; gap: 10px; margin-top: 12px; }
+.mini{
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  border-radius: 14px;
+  padding: 12px;
+}
+.mini-title{ font-weight: 900; margin: 0 0 6px; color: var(--text); }
+.divider{
+  height: 1px;
+  background: var(--border);
+  margin: 14px 0;
+}
+.team-list{ margin: 10px 0 0; padding-left: 18px; color: var(--muted); }
+.team-list li{ margin: 8px 0; }
+.dot{
+  display:inline-block;
+  width: 8px; height: 8px;
+  background: var(--accent);
+  border-radius: 99px;
+  margin-right: 8px;
+}
+
+/* Footer */
+.site-footer{
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  background: rgba(11,15,20,.55);
+}
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.footer-links{ display:flex; gap: 12px; color: var(--muted); }
+.footer-links a:hover{ color: var(--text); }
+
+/* Responsive */
+@media (max-width: 900px){
+  .hero-grid{ grid-template-columns: 1fr; }
+  .grid-3{ grid-template-columns: 1fr; }
+  .cards-grid{ grid-template-columns: 1fr; }
+  .contact-grid{ grid-template-columns: 1fr; }
+  .nav-toggle{ display:inline-block; }
+  .nav{
+    position: absolute;
+    right: 4%;
+    top: 64px;
+    display:none;
+    flex-direction: column;
+    width: min(360px, 92vw);
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: rgba(17,24,38,.95);
+    box-shadow: var(--shadow);
+  }
+  .nav.open{ display:flex; }
+}
+/* =========================
+   FOOD TIME — "MORE ALIVE" THEME (OVERRIDES)
+   Paste at END of style.css
+========================= */
+
+/* Stronger accents */
+:root{
+  --accent: #ffb703;
+  --accent2: #fb8500;
+}
+
+/* Make the menu page cleaner + brighter */
+body.page-menu{
+  background:
+    radial-gradient(1200px 700px at 20% -20%, rgba(255,183,3,.22), transparent 55%),
+    radial-gradient(900px 600px at 85% 0%, rgba(251,133,0,.18), transparent 50%),
+    var(--bg);
+}
+
+/* Grid spacing a bit nicer */
+.cards-grid{
+  gap: 18px;
+}
+
+/* Card: more contrast, subtle gradient, hover animation */
+.item-card{
+  background: linear-gradient(180deg, rgba(17,24,38,.96), rgba(12,16,24,.96));
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: 0 18px 55px rgba(0,0,0,.45);
+  transform: translateY(0);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.item-card:hover{
+  transform: translateY(-4px);
+  border-color: rgba(255,183,3,.35);
+  box-shadow: 0 22px 70px rgba(0,0,0,.55);
+}
+
+/* Image: less "cut", more premium look */
+.menu-img{
+  height: 200px;               /* taller = less awkward crop */
+  object-position: center;      /* keeps subject centered */
+  filter: saturate(1.05) contrast(1.05);
+}
+
+/* Add a soft shine overlay on top of the image area */
+.item-card{
+  position: relative;
+}
+.item-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(600px 220px at 20% 0%, rgba(255,183,3,.12), transparent 60%),
+    radial-gradient(500px 200px at 90% 10%, rgba(251,133,0,.10), transparent 60%);
+  opacity: .9;
+}
+
+/* Make text a bit brighter */
+.item-card h3{
+  letter-spacing: .2px;
+}
+.item-card p{
+  color: rgba(230,237,243,.72);
+}
+
+/* Tag pills: cleaner with slight glass effect */
+.tag{
+  background: rgba(255,255,255,.04);
+  border-color: rgba(255,255,255,.12);
+}
+
+/* Price: stronger orange and glow */
+.price{
+  color: var(--accent);
+  text-shadow: 0 0 16px rgba(255,183,3,.18);
+  font-weight: 900;
+}
+
+/* Button: make it feel clickable + alive */
+.small-btn{
+  background: linear-gradient(135deg, rgba(255,183,3,.22), rgba(251,133,0,.14));
+  border-color: rgba(255,183,3,.45);
+  color: #0b0f14;
+  font-weight: 900;
+  transition: transform .15s ease, filter .15s ease;
+}
+.small-btn:hover{
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+/* Chips: stronger active state */
+.chip{
+  background: rgba(255,255,255,.04);
+}
+.chip.active{
+  background: linear-gradient(135deg, rgba(255,183,3,.18), rgba(251,133,0,.10));
+  border-color: rgba(255,183,3,.40);
+  color: #fff;
+}
+
+/* Search input: slightly brighter */
+.search input{
+  background: rgba(255,255,255,.05);
+  border-color: rgba(255,255,255,.12);
+}
+
+/* Optional: on small screens, improve image crop */
+@media (max-width: 900px){
+  .menu-img{ height: 210px; }
+}
+/* =========================================================
+   FOOD TIME — LIGHT MENU THEME (white + orange)
+   Paste this at the VERY END of style.css
+   Works when: <body class="page-menu light">
+========================================================= */
+
+/* Menu page background becomes white/clean */
+body.page-menu.light{
+  background: #f6f7fb !important;
+  color: #0b0f14;
+}
+
+/* Header on menu page: white glass */
+body.page-menu.light .site-header{
+  background: rgba(255,255,255,.85) !important;
+  border-bottom: 1px solid rgba(0,0,0,.08) !important;
+  backdrop-filter: blur(10px);
+}
+
+body.page-menu.light .nav-link{
+  color: rgba(11,15,20,.70);
+}
+body.page-menu.light .nav-link:hover{
+  color: #0b0f14;
+  background: rgba(0,0,0,.03);
+  border-color: rgba(0,0,0,.08);
+}
+body.page-menu.light .nav-link.active{
+  color: #0b0f14;
+  border-color: rgba(251,133,0,.35);
+  background: rgba(251,133,0,.10);
+}
+
+/* Make the titles/text dark and readable */
+body.page-menu.light .page-head h1,
+body.page-menu.light .section-title,
+body.page-menu.light .brand-name{
+  color: #0b0f14;
+}
+body.page-menu.light .muted{
+  color: rgba(11,15,20,.60) !important;
+}
+
+/* Search + chips: bright */
+body.page-menu.light .search input{
+  background: #ffffff !important;
+  border: 1px solid rgba(0,0,0,.10) !important;
+  color: #0b0f14 !important;
+  box-shadow: 0 10px 25px rgba(0,0,0,.06);
+}
+body.page-menu.light .search input::placeholder{
+  color: rgba(11,15,20,.45);
+}
+
+body.page-menu.light .chip{
+  background: #ffffff !important;
+  border: 1px solid rgba(0,0,0,.10) !important;
+  color: rgba(11,15,20,.65) !important;
+}
+body.page-menu.light .chip.active{
+  background: rgba(251,133,0,.12) !important;
+  border-color: rgba(251,133,0,.35) !important;
+  color: #0b0f14 !important;
+}
+
+/* Cards become white + alive */
+body.page-menu.light .item-card{
+  background: #ffffff !important;
+  border: 1px solid rgba(0,0,0,.08) !important;
+  box-shadow: 0 18px 55px rgba(0,0,0,.10) !important;
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+body.page-menu.light .item-card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 26px 70px rgba(0,0,0,.14) !important;
+}
+
+/* Image area: nicer + consistent */
+body.page-menu.light .menu-img{
+  height: 190px;
+  object-fit: cover;
+  display:block;
+  margin: -16px -16px 12px -16px;
+  filter: saturate(1.08) contrast(1.05);
+}
+
+/* Tag pill: soft gray */
+body.page-menu.light .tag{
+  background: rgba(0,0,0,.04) !important;
+  border-color: rgba(0,0,0,.10) !important;
+  color: rgba(11,15,20,.60) !important;
+}
+
+/* Price: orange and bold */
+body.page-menu.light .price{
+  color: #fb8500 !important;
+  font-weight: 900;
+}
+
+/* Button: orange filled (alive!) */
+body.page-menu.light .small-btn{
+  background: linear-gradient(135deg, #ffb703, #fb8500) !important;
+  border: 0 !important;
+  color: #0b0f14 !important;
+  font-weight: 900;
+  box-shadow: 0 12px 26px rgba(251,133,0,.25);
+}
+body.page-menu.light .small-btn:hover{
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+}
+
+/* Text inside cards */
+body.page-menu.light .item-card h3{
+  color: #0b0f14 !important;
+}
+body.page-menu.light .item-card p{
+  color: rgba(11,15,20,.62) !important;
+}
+
+/* Footer on menu page */
+body.page-menu.light .site-footer{
+  background: transparent !important;
+  border-top: 1px solid rgba(0,0,0,.08) !important;
+}
+body.page-menu.light .footer-links{
+  color: rgba(11,15,20,.60);
+}
+
+/* Mobile tweaks */
+@media (max-width: 900px){
+  body.page-menu.light .nav{
+    background: rgba(255,255,255,.95) !important;
+    border: 1px solid rgba(0,0,0,.10) !important;
+  }
+}
+/* ===== Fix images inside cards (Light menu) ===== */
+body.page-menu.light .item-card{
+  overflow: hidden; /* ensures image is clipped */
+}
+
+/* Give the image the same top rounding as the card */
+body.page-menu.light .menu-img{
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+
+  /* remove any weird gap/spacing */
+  margin: -16px -16px 12px -16px;
+  width: calc(100% + 32px);
+
+  /* make it look nicer */
+  background: #eee;
+}
+/* ======================================================
+   FOOD TIME — LIGHT HOME PAGE
+====================================================== */
+
+body.page-home.light{
+  background: #f6f7fb !important;
+  color: #0b0f14;
+}
+
+/* Header */
+body.page-home.light .site-header{
+  background: rgba(255,255,255,.85) !important;
+  border-bottom: 1px solid rgba(0,0,0,.08);
+}
+
+/* Nav */
+body.page-home.light .nav-link{
+  color: rgba(11,15,20,.65);
+}
+body.page-home.light .nav-link.active{
+  background: rgba(251,133,0,.12);
+  border-color: rgba(251,133,0,.35);
+  color: #0b0f14;
+}
+
+/* Hero section */
+body.page-home.light .hero{
+  padding-top: 70px;
+}
+
+body.page-home.light h1,
+body.page-home.light h2{
+  color: #0b0f14;
+}
+
+body.page-home.light .lead{
+  color: rgba(11,15,20,.60);
+}
+
+/* Hero badge */
+body.page-home.light .badge{
+  background: rgba(251,133,0,.12);
+  border-color: rgba(251,133,0,.35);
+  color: #0b0f14;
+}
+
+/* Buttons */
+body.page-home.light .btn-primary{
+  background: linear-gradient(135deg,#ffb703,#fb8500);
+  border:0;
+  color:#0b0f14;
+  box-shadow:0 14px 32px rgba(251,133,0,.28);
+}
+
+body.page-home.light .btn-ghost{
+  background:#fff;
+  border:1px solid rgba(0,0,0,.1);
+  color:#0b0f14;
+}
+
+/* Stats cards */
+body.page-home.light .stat{
+  background:#fff;
+  border:1px solid rgba(0,0,0,.08);
+  box-shadow:0 12px 28px rgba(0,0,0,.08);
+}
+
+/* Featured card (right side panel) */
+body.page-home.light .card{
+  background:#fff;
+  border:1px solid rgba(0,0,0,.08);
+  box-shadow:0 18px 40px rgba(0,0,0,.10);
+}
+
+/* Items inside featured */
+body.page-home.light .card-item{
+  background:#f8f9fb;
+  border:1px solid rgba(0,0,0,.06);
+}
+
+body.page-home.light .price{
+  color:#fb8500;
+}
+
+/* Footer */
+body.page-home.light .site-footer{
+  background:transparent;
+  border-top:1px solid rgba(0,0,0,.08);
+}
+
+body.page-home.light .footer-links{
+  color:rgba(11,15,20,.6);
+}
+/* ======================================================
+   FOOD TIME — LIGHT CONTACT PAGE
+====================================================== */
+
+body.page-contact.light{
+  background:#f6f7fb;
+  color:#0b0f14;
+}
+
+/* Header */
+body.page-contact.light .site-header{
+  background:rgba(255,255,255,.85);
+  border-bottom:1px solid rgba(0,0,0,.08);
+}
+
+/* Nav */
+body.page-contact.light .nav-link{
+  color:rgba(11,15,20,.65);
+}
+body.page-contact.light .nav-link.active{
+  background:rgba(251,133,0,.12);
+  border-color:rgba(251,133,0,.35);
+  color:#0b0f14;
+}
+
+/* Contact cards */
+body.page-contact.light .mini,
+body.page-contact.light .card{
+  background:#fff;
+  border:1px solid rgba(0,0,0,.08);
+  box-shadow:0 16px 32px rgba(0,0,0,.08);
+}
+
+/* Form inputs */
+body.page-contact.light input,
+body.page-contact.light textarea,
+body.page-contact.light select{
+  background:#fff;
+  border:1px solid rgba(0,0,0,.12);
+  color:#0b0f14;
+}
+
+/* Labels */
+body.page-contact.light label{
+  color:rgba(11,15,20,.65);
+}
+
+/* Buttons */
+body.page-contact.light .btn-primary{
+  background:linear-gradient(135deg,#ffb703,#fb8500);
+  border:0;
+  color:#0b0f14;
+  box-shadow:0 14px 30px rgba(251,133,0,.28);
+}
+
+/* Footer */
+body.page-contact.light .site-footer{
+  background:transparent;
+  border-top:1px solid rgba(0,0,0,.08);
+}
+
+body.page-contact.light .footer-links{
+  color:rgba(11,15,20,.6);
+}

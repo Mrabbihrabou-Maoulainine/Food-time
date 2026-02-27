@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Food Time — Contact Team</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/main.js"></script>
+</head>
+
+<body class="page-contact light">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">🍽️</span>
+        <span class="brand-name">Food Time</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="menu.html">Menu</a>
+        <a class="nav-link active" href="contact.html">Contact Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="page-head">
+        <h1>Contact the Team</h1>
+        <p class="muted">Questions, feedback, or partnerships — we reply quickly.</p>
+      </div>
+
+      <div class="contact-grid">
+        <section class="card">
+          <h2 class="card-title">Send us a message</h2>
+          <form id="contactForm" class="form">
+            <label>
+              Full name
+              <input type="text" name="name" required placeholder="Your name" />
+            </label>
+
+            <label>
+              Email
+              <input type="email" name="email" required placeholder="you@example.com" />
+            </label>
+
+            <label>
+              Topic
+              <select name="topic" required>
+                <option value="">Choose a topic</option>
+                <option>Order & Delivery</option>
+                <option>Menu & Allergens</option>
+                <option>Partnership</option>
+                <option>Other</option>
+              </select>
+            </label>
+
+            <label>
+              Message
+              <textarea name="message" rows="5" required placeholder="Write your message..."></textarea>
+            </label>
+
+            <button class="btn btn-primary" type="submit">Send</button>
+            <p class="form-note muted" id="formNote" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <aside class="card">
+          <h2 class="card-title">Our contacts</h2>
+          <div class="contact-cards">
+            <div class="mini">
+              <p class="mini-title">Support</p>
+              <p class="muted">support@foodtime.example</p>
+              <p class="muted">Mon–Sat: 09:00–20:00</p>
+            </div>
+            <div class="mini">
+              <p class="mini-title">Sales</p>
+              <p class="muted">sales@foodtime.example</p>
+              <p class="muted">Partnerships & catering</p>
+            </div>
+            <div class="mini">
+              <p class="mini-title">Location</p>
+              <p class="muted">Your City, Your Country</p>
+              <p class="muted">Delivery zones available</p>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <h3 class="mini-title">Team</h3>
+          <ul class="team-list">
+            <li><span class="dot"></span> Aya — Customer Care</li>
+            <li><span class="dot"></span> Youssef — Operations</li>
+            <li><span class="dot"></span> Sara — Marketing</li>
+            <li><span class="dot"></span> Hamza — Kitchen Lead</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Food Time. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

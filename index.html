@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Food Time — Accueil</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/main.js"></script>
+</head>
+
+<body class="page-home light">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Food Time Accueil">
+        <span class="brand-mark">🍽️</span>
+        <span class="brand-name">Food Time</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <a class="nav-link active" href="index.html">Accueil</a>
+        <a class="nav-link" href="menu.html">Menu</a>
+        <a class="nav-link" href="contact.html">Équipe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="badge">Rapide • Frais • Savoureux</p>
+          <h1>Mangez mieux, plus vite avec <span class="accent">Food Time</span>.</h1>
+          <p class="lead">
+            Découvrez nos plats, nos combos et nos packs adaptés à votre journée : petit déjeuner, déjeuner et dîner.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="menu.html">Voir le menu</a>
+            <a class="btn btn-ghost" href="contact.html">Contacter l’équipe</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <p class="stat-value" data-count="120">0</p>
+              <p class="stat-label">Commandes / jour</p>
+            </div>
+            <div class="stat">
+              <p class="stat-value" data-count="45">0</p>
+              <p class="stat-label">Articles</p>
+            </div>
+            <div class="stat">
+              <p class="stat-value" data-count="15">0</p>
+              <p class="stat-label">Packs & combos</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="card">
+            <h2 class="card-title">Les plus demandés</h2>
+            <p class="muted">Une sélection populaire aujourd’hui.</p>
+
+            <div class="card-list" id="featuredList">
+              <!-- Injecté par JS -->
+            </div>
+
+            <div class="card-footer">
+              <a class="link" href="menu.html">Voir tout le menu →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Pourquoi Food Time ?</h2>
+          <p class="muted">Simple, fiable, et parfait au quotidien.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="feature">
+            <h3>Ingrédients frais</h3>
+            <p>On mise sur la qualité et l’équilibre : du goût sans compromis.</p>
+          </article>
+          <article class="feature">
+            <h3>Packs intelligents</h3>
+            <p>Petit déjeuner, déjeuner, dîner : des packs pensés pour gagner du temps.</p>
+          </article>
+          <article class="feature">
+            <h3>Service rapide</h3>
+            <p>Commande rapide, préparation rapide : idéal pour les journées chargées.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container cta">
+        <div>
+          <h2>Prêt(e) à commander ?</h2>
+          <p class="muted">Choisissez un plat ou un pack selon votre moment de la journée.</p>
+        </div>
+        <a class="btn btn-primary" href="menu.html">Aller au menu</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Food Time. Tous droits réservés.</p>
+      <div class="footer-links">
+        <a href="index.html">Accueil</a>
+        <a href="menu.html">Menu</a>
+        <a href="contact.html">Équipe</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

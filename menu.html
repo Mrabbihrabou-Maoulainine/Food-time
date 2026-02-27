@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Food Time — Menu</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/main.js"></script>
+</head>
+
+<body class="page-menu light">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">🍽️</span>
+        <span class="brand-name">Food Time</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <a class="nav-link" href="index.html">Accueil</a>
+        <a class="nav-link active" href="menu.html">Menu</a>
+        <a class="nav-link" href="contact.html">Équipe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="page-head">
+        <h1>Menu</h1>
+        <p class="muted">Filtrez les articles, explorez les packs et trouvez vos favoris.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" role="tablist" aria-label="Catégories du menu">
+          <button class="chip active" data-filter="all" role="tab">Tout</button>
+          <button class="chip" data-filter="food" role="tab">Plats</button>
+          <button class="chip" data-filter="packs" role="tab">Packs</button>
+        </div>
+
+        <div class="search">
+          <input id="searchInput" type="search" placeholder="Rechercher (ex : burger, petit déjeuner)..." />
+        </div>
+      </div>
+
+      <section class="menu-section" aria-label="Plats">
+        <h2 class="section-title">Plats</h2>
+        <p class="muted" id="foodFallback">Chargement des plats…</p>
+
+        <div class="cards-grid" id="foodGrid" aria-live="polite">
+          <!-- Injecté par JS -->
+        </div>
+      </section>
+
+      <section class="menu-section" aria-label="Packs">
+        <h2 class="section-title">Packs</h2>
+        <p class="muted">Des combos pour votre journée : petit déjeuner, déjeuner, dîner, etc.</p>
+        <p class="muted" id="packsFallback">Chargement des packs…</p>
+
+        <div class="cards-grid" id="packsGrid" aria-live="polite">
+          <!-- Injecté par JS -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Food Time. Tous droits réservés.</p>
+      <div class="footer-links">
+        <a href="index.html">Accueil</a>
+        <a href="menu.html">Menu</a>
+        <a href="contact.html">Équipe</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
